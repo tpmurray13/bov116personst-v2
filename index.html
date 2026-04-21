@@ -8,604 +8,87 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root {
-  --green: #0B6B3A;
-  --dark: #1c1c1c;
-  --muted: #6b7280;
-  --border: #e5e7eb;
-  --bg: #f5f7f7;
-  --page-w: 8.5in;
-  --page-h: 11in;
-  --page-pad: 0.55in;
-  --shadow: 0 10px 28px rgba(0,0,0,.12);
-}
-* { box-sizing: border-box; }
-html, body {
-  margin: 0; padding: 0;
-  background: var(--bg);
-  color: var(--dark);
-  font-family: "Montserrat", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-}
-a { color: var(--green); text-decoration: none; }
-a:hover { text-decoration: underline; }
-
-/* Toolbar */
-.toolbar {
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(245,247,247,.92);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border);
-  padding: 10px 14px;
-  display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap;
-}
-.btn {
-  appearance: none;
-  border: 1px solid var(--border);
-  background: white; color: var(--dark);
-  padding: 9px 12px; border-radius: 10px;
-  font-weight: 600; font-size: 13px; cursor: pointer;
-}
-.btn.primary { border-color: var(--green); background: var(--green); color: white; }
-.btn:active { transform: translateY(1px); }
-
-/* Pages */
-.page {
-  width: var(--page-w);
-  min-height: var(--page-h);
-  margin: 18px auto;
-  background: white;
-  box-shadow: var(--shadow);
-  border: 1px solid var(--border);
-  position: relative;
-  overflow: hidden;
-  padding: var(--page-pad);
-}
-
-/* Watermark */
-.watermark {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  display: grid;
-  place-items: center;
-  z-index: 0;
-  opacity: .055;
-}
-.watermark img { width: 520px; max-width: 70%; }
-.page > * { position: relative; z-index: 2; }
-
-/* Header */
-.header {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 16px;
-  align-items: center;
-  border-bottom: 2px solid var(--green);
-  padding-bottom: 10px;
-  margin-bottom: 16px;
-}
-.brand { display: flex; align-items: center; gap: 10px; }
-.brand img { width: 44px; height: 44px; object-fit: contain; }
-.brand .company {
-  font-size: 14px; font-weight: 800;
-  letter-spacing: .3px; text-transform: uppercase;
-  color: var(--green); margin: 0; line-height: 1.1;
-}
-.brand .tagline { font-size: 11px; color: var(--muted); margin: 0; line-height: 1.1; }
-.report-meta { text-align: right; font-size: 11px; color: var(--muted); line-height: 1.4; }
-.report-meta strong { color: var(--dark); }
-
-/* Titles */
-h1 { margin: 0; font-size: 22px; letter-spacing: .2px; }
-h2 { margin: 0 0 10px 0; font-size: 14px; text-transform: uppercase; letter-spacing: .8px; color: var(--green); }
-h3 { margin: 0 0 8px 0; font-size: 13px; color: var(--dark); }
-p { margin: 0 0 10px 0; color: #2b2b2b; font-size: 12px; line-height: 1.45; }
-.muted { color: var(--muted); }
-
-/* Layout helpers */
-.grid-2 {
-  display: grid;
-  grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr);
-  gap: 14px;
-  align-items: start;
-}
-.grid-2 > div { min-width: 0; }
-.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
-.card { border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: #fff; }
-.card.soft { background: #fbfbfb; }
-.kvs { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px 12px; font-size: 12px; }
-.kvs.stack { grid-template-columns: 1fr; }
-.kv {
-  display: grid;
-  grid-template-columns: 120px minmax(0,1fr);
-  gap: 10px;
-  align-items: baseline;
-  padding: 4px 0;
-  border-bottom: 1px dashed #ececec;
-  min-width: 0;
-}
-.kv:last-child { border-bottom: none; }
-.kv .k { color: var(--muted); font-weight: 600; font-size: 11px; }
-.kv .v { font-weight: 600; color: var(--dark); min-width: 0; overflow-wrap: break-word; word-break: normal; }
-.photo {
-  width: 100%; height: 245px;
-  border-radius: 14px; overflow: hidden;
-  border: 1px solid var(--border);
-  background: #f0f2f2;
-  display: grid; place-items: center;
-}
-.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.photo .ph { font-size: 12px; color: var(--muted); padding: 10px; text-align: center; }
-
-/* Value box */
-.value-box {
-  border: 2px solid var(--green);
-  border-radius: 16px;
-  padding: 12px;
-  background: linear-gradient(180deg,rgba(11,107,58,.06),rgba(11,107,58,.02));
-}
-.value-top {
-  display: flex; align-items: baseline;
-  justify-content: space-between;
-  gap: 12px; flex-wrap: wrap; margin-bottom: 10px;
-}
-.value-top .label { text-transform: uppercase; letter-spacing: .9px; color: var(--green); font-weight: 800; font-size: 12px; }
-.value-top .bov-type { font-size: 12px; color: var(--muted); font-weight: 700; }
-.big-number { font-size: 26px; font-weight: 900; color: var(--dark); letter-spacing: .2px; }
-.range { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 2px; }
-.inputs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin-top: 10px; }
-.field { min-width: 0; }
-.field label { display: block; font-size: 10px; color: var(--muted); font-weight: 700; letter-spacing: .4px; text-transform: uppercase; margin-bottom: 4px; }
-.field input, .field select {
-  width: 100%; border: 1px solid var(--border); border-radius: 10px;
-  padding: 9px 10px; font-size: 12px; font-weight: 700;
-  outline: none; background: white;
-}
-.field input:focus, .field select:focus {
-  border-color: rgba(11,107,58,.6);
-  box-shadow: 0 0 0 3px rgba(11,107,58,.12);
-}
-
-/* Tables */
-table {
-  width: 100%; border-collapse: separate; border-spacing: 0;
-  font-size: 11px; overflow: hidden;
-  border: 1px solid var(--border); border-radius: 14px;
-}
-thead th {
-  background: rgba(11,107,58,.09); color: var(--dark);
-  text-align: left; padding: 10px;
-  border-bottom: 1px solid var(--border);
-  font-size: 10px; text-transform: uppercase; letter-spacing: .5px;
-}
-tbody td {
-  padding: 10px; border-bottom: 1px solid #f0f0f0;
-  vertical-align: top; white-space: normal;
-  overflow-wrap: break-word; word-break: normal; line-height: 1.35;
-}
-tbody tr:last-child td { border-bottom: none; }
-.td-num { text-align: right; white-space: nowrap; }
-.pill {
-  display: inline-block; padding: 3px 8px;
-  border-radius: 999px; border: 1px solid var(--border);
-  font-weight: 800; font-size: 10px; background: #fff; white-space: nowrap;
-}
-.pill.green { border-color: rgba(11,107,58,.35); background: rgba(11,107,58,.07); color: var(--green); }
-
-/* Footer */
-.footer {
-  position: absolute;
-  left: var(--page-pad); right: var(--page-pad); bottom: 0.32in;
-  display: flex; justify-content: space-between; align-items: flex-end;
-  gap: 12px; color: var(--muted); font-size: 10px;
-  border-top: 1px solid var(--border); padding-top: 10px;
-}
-.footer strong { color: var(--dark); }
-.footer .small { font-size: 9.5px; line-height: 1.35; }
-
-/* Print */
-@page { size: letter; margin: 0; }
-@media print {
-  html, body { background: white; }
-  .toolbar { display: none !important; }
-  .page {
-    margin: 0; border: none; box-shadow: none;
-    width: var(--page-w); min-height: var(--page-h);
-    padding: var(--page-pad); overflow: hidden;
-    page-break-after: always;
-  }
-  .watermark { position: absolute; }
-}
+:root{--green:#0B6B3A;--dark:#1c1c1c;--muted:#6b7280;--border:#e5e7eb;--bg:#f5f7f7;}
+html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--dark);background:var(--bg);}
+.container{max-width:8.5in;margin:0 auto;padding:.55in;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.12);}
+h1{color:var(--green);font-weight:900;margin:0 0 8px;}
+h2{color:var(--green);border-bottom:2px solid var(--green);padding-bottom:4px;margin-top:28px;}
+h3{margin-top:20px;}
+table{width:100%;border-collapse:collapse;margin:10px 0;}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;font-size:14px;}
+th{background:#f3f4f6;}
+ul{margin:6px 0;}
+.lead{color:var(--muted);}
+.concluded{background:#ecfdf5;padding:10px;border-left:4px solid var(--green);margin-top:10px;}
 </style>
 </head>
 <body>
+<div class="container">
+<h1>Broker Opinion of Value</h1>
+<p class="lead"><strong>116-118 Person St, Fayetteville, NC</strong> &middot; Prepared April 2026</p>
 
-<!-- TOOLBAR -->
-<div class="toolbar">
-  <button class="btn" onclick="editBovType()">Sale / Lease</button>
-  <button class="btn" onclick="resetToDefaults()">Reset Defaults</button>
-  <button class="btn primary" onclick="exportPDF()">Export to PDF</button>
+<h2>Property Snapshot</h2>
+<ul>
+<li><strong>Building Size:</strong> 102,601 SF</li>
+<li><strong>Site Area:</strong> 7.56 Acres</li>
+<li><strong>Occupancy:</strong> 79.3% (81,323 SF Leased)</li>
+<li><strong>Key Tenant:</strong> Regus Business Centre (43,959 SF)</li>
+</ul>
+
+<h2>Financial Summary (Actual 2025)</h2>
+<ul>
+<li><strong>Net Operating Income (NOI):</strong> $1,783,928</li>
+<li><strong>Stabilized Occupancy:</strong> 79.3%</li>
+</ul>
+
+<h2>Sales Comparables</h2>
+<p>Based on recent 2025/2026 market transactions in the RDU/Triangle office submarket:</p>
+<table>
+<thead><tr><th>Address</th><th>Sale Date</th><th>Sale Price</th><th>SF</th><th>Price/SF</th></tr></thead>
+<tbody>
+<tr><td><strong>3800 Paramount Pkwy</strong> (Morrisville)</td><td>Nov 2025</td><td>$33,000,000</td><td>224,850</td><td>$147</td></tr>
+<tr><td><strong>3200 Beechleaf Ct</strong> (Raleigh)</td><td>Jan 2026</td><td>$20,500,000</td><td>188,510</td><td>$109</td></tr>
+<tr><td><strong>1110 Navaho Dr</strong> (Midtown Portfolio)</td><td>Jan 2026</td><td>$12,700,000</td><td>115,413</td><td>$110</td></tr>
+<tr><td><strong>7701 Six Forks Rd</strong> (Horizon)</td><td>2026 List</td><td>$8,400,000</td><td>60,150</td><td>$140</td></tr>
+</tbody>
+</table>
+
+<h2>Valuation Analysis</h2>
+<p>Based on the actual annualized NOI of $1,783,928 and current early-2026 market benchmarks:</p>
+<table>
+<thead><tr><th>Cap Rate</th><th>Indicated Value</th><th>Price Per SF</th></tr></thead>
+<tbody>
+<tr><td>10.00%</td><td>$17,839,280</td><td>$173.87</td></tr>
+<tr><td>10.50%</td><td>$16,989,790</td><td>$165.59</td></tr>
+<tr><td>11.00%</td><td>$16,217,527</td><td>$158.07</td></tr>
+</tbody>
+</table>
+<p class="concluded"><strong>Concluded Value Indication:</strong> $17,000,000 ($165/SF)</p>
+
+<h2>Future Value Projection (5-Year Horizon)</h2>
+<p>Scenario assumes buyer occupies <strong>Suite 260 (3,083 SF)</strong> and leases remaining vacant space at market rates.</p>
+
+<h3>Year 5 Stabilized Pro Forma (7.5% Vacancy)</h3>
+<table>
+<thead><tr><th>Item</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td>Potential Gross Revenue</td><td>$2,975,000 ($29.00 PSF Market)</td></tr>
+<tr><td>Vacancy Allowance (7.5%)</td><td>($223,125)</td></tr>
+<tr><td>Operating Expenses</td><td>($850,000)</td></tr>
+<tr><td><strong>Projected Stabilized NOI</strong></td><td><strong>$1,901,875</strong></td></tr>
+</tbody>
+</table>
+
+<h3>Year 5 Exit Valuation (8.5% Exit Cap Rate)</h3>
+<table>
+<thead><tr><th>Exit Cap Rate</th><th>Projected Re-Sale Value</th><th>Price Per SF</th></tr></thead>
+<tbody>
+<tr><td><strong>8.50%</strong></td><td><strong>$22,375,000</strong></td><td>$218.08</td></tr>
+</tbody>
+</table>
+
+<h2>Notes &amp; Disclosures</h2>
+<p class="lead">This Broker Opinion of Value is prepared for informational purposes only and does not constitute an appraisal. Values are indicative and based on current market conditions, comparable sales, and assumptions stated above.</p>
 </div>
-
-<!-- ===================== PAGE 1 ===================== -->
-<div class="page" id="page1">
-  <!-- Watermark -->
-  <div class="watermark">
-    <img src="https://tpmurray13.github.io/bov116personst/gm-watermark.png" alt="GM watermark">
-  </div>
-
-  <!-- Header -->
-  <div class="header">
-    <div class="brand">
-      <img src="https://tpmurray13.github.io/bov116personst/gm-logo.png" alt="Grant-Murray Real Estate logo">
-      <div>
-        <p class="company">Grant-Murray Real Estate, LLC</p>
-        <p class="tagline">Broker Opinion of Value (BOV)</p>
-      </div>
-    </div>
-    <div class="report-meta">
-      <div><strong>Prepared by:</strong> Patrick Murray, CCIM, SIOR<br>
-      910.861.0449 | patrick@grantmurrayre.com<br>
-      NC #231098</div>
-      <div style="margin-top:4px;"><strong>Date:</strong> February 10, 2026</div>
-    </div>
-  </div>
-
-  <!-- Subject line -->
-  <h1>116-118 Person St, Fayetteville, NC</h1>
-  <p style="margin-top:4px;margin-bottom:12px;">Prepared For: <strong id="preparedFor">Matt Post</strong></p>
-
-  <!-- Two-column grid: summary + photo -->
-  <div class="grid-2" style="margin-bottom:14px;">
-    <!-- Property summary card -->
-    <div class="card soft">
-      <h2>Property Summary</h2>
-      <div class="kvs">
-        <div class="kv"><span class="k">Building Size</span><span class="v"><span id="buildingSf">18,498</span> SF (verify)</span></div>
-        <div class="kv"><span class="k">Site Size</span><span class="v">0.39 Acres</span></div>
-        <div class="kv"><span class="k">Zoning</span><span class="v">DT-1</span></div>
-        <div class="kv"><span class="k">Submarket</span><span class="v">Downtown Fayetteville</span></div>
-        <div class="kv"><span class="k">Current Rent</span><span class="v"><span id="currentRentMonthly">$6,500</span> / month</span></div>
-        <div class="kv"><span class="k">Lease Expiration</span><span class="v">November 30, 2026</span></div>
-      </div>
-      <p style="margin-top:10px;font-size:11px;color:var(--muted);">Tenant pays prorata share of taxes and insurance and is responsible for building maintenance and repairs (per client-provided lease summary).</p>
-    </div>
-    <!-- Property photo -->
-    <div class="photo">
-      <img src="https://tpmurray13.github.io/bov116personst/property-photo.jpg" alt="Property photo"
-        onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
-      <p class="ph" style="display:none;">Property photo could not be loaded. Replace the image URL in the HTML or ensure you are online.</p>
-    </div>
-  </div>
-
-  <!-- Value conclusion -->
-  <div class="value-box" style="margin-bottom:14px;">
-    <div class="value-top">
-      <span class="label">Value Conclusion / Recommendation</span>
-      <span class="bov-type">Type: <strong id="bovTypeLabel">Sale</strong> &nbsp;|&nbsp; <em>Not an appraisal</em></span>
-    </div>
-    <div class="big-number" id="recommendedListPriceDisplay">$1,450,000</div>
-    <div class="range" id="recommendedRangeDisplay">Suggested range: $1,300,000 – $1,500,000</div>
-    <div class="inputs">
-      <div class="field">
-        <label for="indicatedPsf">Indicated $/SF (<span id="bovTypeLabel2">Sale</span>)</label>
-        <input id="indicatedPsf" type="number" step="0.01" value="76.45">
-      </div>
-      <div class="field">
-        <label>Indicated Value</label>
-        <input id="indicatedValue" type="text" readonly value="$1,414,172">
-      </div>
-      <div class="field">
-        <label>Recommended List Price</label>
-        <input id="recommendedListPrice" type="text" value="$1,450,000">
-      </div>
-    </div>
-    <p style="margin-top:10px;font-size:11px;">
-      The recommendation is primarily supported by <strong>328 Person St</strong> as the closest geographic/size match,
-      with additional support from other downtown sales and “upper-bound” transactions on Hay Street and E Russell Street
-      (qualitatively discounted for superior buildout and/or differing property attributes).
-    </p>
-    <p style="font-size:11px;color:var(--muted);margin-bottom:0;">This BOV is intended for decision-support and marketing strategy only and should not be relied upon as an appraisal.</p>
-  </div>
-
-  <!-- Quick metrics -->
-  <div class="card soft" style="margin-bottom:14px;">
-    <h2>Quick Metrics</h2>
-    <div class="kvs">
-      <div class="kv"><span class="k">Annual Rent (in-place)</span><span class="v"><span id="annualRent">$78,000</span> / year</span></div>
-      <div class="kv"><span class="k">In-Place Rent Equivalent</span><span class="v"><span id="rentPsf">$4.22</span> / SF / year (assumes entire building)</span></div>
-      <div class="kv"><span class="k">General Market Rent</span><span class="v">$8.00 – $10.00 / SF NNN (typical for this size)</span></div>
-      <div class="kv"><span class="k">Potential Split Scenario</span><span class="v">$12.00 – $14.00 / SF (storefront restaurant/kitchen portion, if separable)</span></div>
-    </div>
-    <p style="margin-top:10px;font-size:11px;color:var(--muted);margin-bottom:0;">Market rent commentary is based on broker experience and your guidance. No income capitalization valuation has been performed for this assignment.</p>
-  </div>
-
-  <!-- Location map -->
-  <div class="card" style="margin-bottom:60px;">
-    <h2>Location Map</h2>
-    <div style="width:100%;height:280px;border-radius:10px;overflow:hidden;border:1px solid var(--border);">
-      <iframe
-        width="100%" height="100%"
-        style="border:0;"
-        loading="lazy"
-        allowfullscreen
-        referrerpolicy="no-referrer-when-downgrade"
-        src="https://www.google.com/maps/embed/v1/place?key=AIzaSyD-9tSrke72PouQMnMX-a7eZSW0jkFMBWY&q=116+Person+St,Fayetteville,NC">
-      </iframe>
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <div class="footer">
-    <div class="small">
-      <strong>Grant-Murray Real Estate, LLC</strong><br>
-      910.861.0449 | patrick@grantmurrayre.com | NC #231098
-    </div>
-    <div class="small" style="text-align:right;">
-      <strong>Prepared For:</strong> <span id="preparedForFooter">Matt Post</span><br>Page 1
-    </div>
-  </div>
-</div>
-<!-- END PAGE 1 -->
-
-
-<!-- ===================== PAGE 2 ===================== -->
-<div class="page" id="page2">
-  <div class="watermark">
-    <img src="https://tpmurray13.github.io/bov116personst/gm-watermark.png" alt="GM watermark">
-  </div>
-
-  <div class="header">
-    <div class="brand">
-      <img src="https://tpmurray13.github.io/bov116personst/gm-logo.png" alt="Grant-Murray Real Estate logo">
-      <div>
-        <p class="company">Grant-Murray Real Estate, LLC</p>
-        <p class="tagline">Broker Opinion of Value (BOV)</p>
-      </div>
-    </div>
-    <div class="report-meta">
-      <div><strong>Subject:</strong> 116-118 Person St, Fayetteville, NC</div>
-      <div><strong>Prepared For:</strong> <span id="preparedFor2">Matt Post</span></div>
-      <div><strong>Date:</strong> February 10, 2026</div>
-    </div>
-  </div>
-
-  <h2>Property Description</h2>
-  <p>The subject is a downtown Fayetteville building located on Person Street. Based on available information, it is approximately <strong>18,498 SF</strong> on <strong>0.39 acres</strong> and zoned <strong>DT-1</strong> (verify).</p>
-  <p>Current tenancy is reported at <strong>$6,500/month</strong> through <strong>November 30, 2026</strong>. Tenant is responsible for building maintenance and repairs and pays its prorata share of taxes and insurance (per client-provided summary).</p>
-  <p class="muted" style="font-size:11px;">Note: Third-party sources may reflect alternate GLA/zoning. This report uses the client-provided building size and zoning unless updated.</p>
-
-  <h2 style="margin-top:18px;">Market Notes</h2>
-  <p>Downtown Fayetteville inventory is a mix of historic storefronts and adaptive reuse. For larger downtown spaces of this general size, market lease rates are generally reported in the <strong>$8.00–$10.00/SF NNN</strong> range.</p>
-  <p>If the storefront restaurant/kitchen area can be separated from the rear portion, the storefront component may be capable of achieving <strong>$12.00–$14.00/SF</strong> (use-dependent), with the rear portion leased separately at lower rates.</p>
-  <p class="muted" style="font-size:11px;">These market observations are provided for context only. This BOV’s value conclusion is derived from comparable sales analysis.</p>
-
-  <h2 style="margin-top:18px;">Scope, Assumptions &amp; Limiting Conditions</h2>
-  <p>This Broker Opinion of Value is prepared by Grant-Murray Real Estate, LLC for the stated client only and is intended to support internal decision-making and/or marketing strategy. It is <strong>not</strong> an appraisal, and no appraisal-level due diligence (including but not limited to title review, survey review, environmental assessment, structural inspection, or measurement verification) has been performed.</p>
-  <p>The analysis is based on information provided by the client and third-party sources believed reliable. Material changes to tenancy, lease terms, condition, use restrictions, or market conditions may impact the conclusions herein.</p>
-
-  <h2 style="margin-top:18px;">Proposed Marketing &amp; Listing Terms</h2>
-  <p>If retained, Grant-Murray Real Estate, LLC would develop a targeted marketing plan for qualified users/investors, including outreach to the local and regional brokerage community and direct marketing to likely buyer profiles.</p>
-  <p><strong>Compensation:</strong> Firm to be paid by Seller and we will have a commission split agreement with the listing agent (as applicable).</p>
-  <p>Specific listing terms (pricing, term length, and cooperation) to be finalized with the client.</p>
-
-  <div class="footer">
-    <div class="small">
-      <strong>Grant-Murray Real Estate, LLC</strong><br>
-      910.861.0449 | patrick@grantmurrayre.com | NC #231098
-    </div>
-    <div class="small" style="text-align:right;">
-      <strong>Prepared For:</strong> <span id="preparedForFooter2">Matt Post</span><br>Page 2
-    </div>
-  </div>
-</div>
-<!-- END PAGE 2 -->
-
-
-<!-- ===================== PAGE 3 ===================== -->
-<div class="page" id="page3">
-  <div class="watermark">
-    <img src="https://tpmurray13.github.io/bov116personst/gm-watermark.png" alt="GM watermark">
-  </div>
-
-  <div class="header">
-    <div class="brand">
-      <img src="https://tpmurray13.github.io/bov116personst/gm-logo.png" alt="Grant-Murray Real Estate logo">
-      <div>
-        <p class="company">Grant-Murray Real Estate, LLC</p>
-        <p class="tagline">Broker Opinion of Value (BOV)</p>
-      </div>
-    </div>
-    <div class="report-meta">
-      <div><strong>Subject:</strong> 116-118 Person St, Fayetteville, NC</div>
-      <div><strong>Prepared For:</strong> <span id="preparedFor3">Matt Post</span></div>
-      <div><strong>Date:</strong> February 10, 2026</div>
-    </div>
-  </div>
-
-  <h2>Comparable Sales</h2>
-  <p style="font-size:11px;color:var(--muted);margin-bottom:10px;">Comps below are presented as read-only for reporting clarity. Notes reflect qualitative adjustments (not mathematical appraiser adjustments).</p>
-
-  <table>
-    <thead>
-      <tr>
-        <th>Comp</th>
-        <th>Sale Date</th>
-        <th style="text-align:right;">Sale Price</th>
-        <th style="text-align:right;">SF</th>
-        <th style="text-align:right;">$/SF</th>
-        <th>Type / Notes</th>
-      </tr>
-    </thead>
-    <tbody id="compsBody"></tbody>
-  </table>
-
-  <h3 style="margin-top:16px;">How these comps were applied</h3>
-  <p>The value conclusion emphasizes <strong>328 Person St</strong> as the closest geographic and scale reference. The Hay Street transaction is considered a “ceiling” indicator due to superior location and high-end improvements; per instruction, it should be discounted at least 10–20% when relating it to the subject.</p>
-  <p>No on-market comps were provided for this assignment. No income capitalization (cap rate) valuation has been performed.</p>
-
-  <div class="footer">
-    <div class="small">
-      <strong>Grant-Murray Real Estate, LLC</strong><br>
-      910.861.0449 | patrick@grantmurrayre.com | NC #231098
-    </div>
-    <div class="small" style="text-align:right;">
-      <strong>Prepared For:</strong> <span id="preparedForFooter3">Matt Post</span><br>Page 3
-    </div>
-  </div>
-</div>
-<!-- END PAGE 3 -->
-
-
-<script>
-// ----------------------------- 
-// Embedded data 
-// ----------------------------- 
-const DEFAULTS = {
-  bovType: "Sale",
-  preparedFor: "Matt Post",
-  buildingSf: 18498,
-  indicatedPsf: 76.45,
-  recommendedListPrice: 1450000,
-  recommendedRangeLow: 1300000,
-  recommendedRangeHigh: 1500000,
-  currentRentMonthly: 6500,
-};
-
-const comps = [
-  {name:"123-125 Hay St",sale_date:"12/16/2025",sale_price:1822872,sf:11788,psf:154.64,type:"Retail (Downtown)",notes:"Superior location & recent high-end upfit; top-of-market sale. CoStar notes non-arm\u2019s-length. Apply qualitative discount ~10\u201320%."},
-  {name:"552 E Russell St",sale_date:"6/16/2025",sale_price:1350000,sf:10873,psf:124.16,type:"Showroom/Flex (Freestanding)",notes:"High-end flex/office-style building; newer construction relative to many downtown assets. Useful as upper-bound indicator."},
-  {name:"120-122 Anderson St",sale_date:"4/19/2023",sale_price:425000,sf:6000,psf:70.83,type:"Retail (Downtown)",notes:"Smaller downtown retail building; lower price point; supports lower/mid range for older downtown inventory."},
-  {name:"328 Person St",sale_date:"1/2025",sale_price:1700000,sf:26388,psf:64.42,type:"Showroom/Flex (Downtown)",notes:"Closest geographic match; larger SF. CoStar also reports same property/period as 30,000 SF at $56.67/SF. Primary comp per instruction."},
-  {name:"222 Maiden Ln",sale_date:"12/21/2023",sale_price:680000,sf:11725,psf:58.0,type:"Office (Downtown)",notes:"Downtown office; supports baseline downtown pricing levels for larger buildings."},
-  {name:"418 Person St",sale_date:"8/24/2022",sale_price:935000,sf:16730,psf:55.89,type:"Flex (Downtown)",notes:"Downtown flex; similar scale. Supports baseline downtown pricing for larger, utilitarian improvements."}
-];
-
-// ----------------------------- 
-// Formatting helpers 
-// ----------------------------- 
-function toNumber(val) {
-  if (val === null || val === undefined) return NaN;
-  if (typeof val === "number") return val;
-  const s = String(val).replace(/[^0-9.-]/g, "");
-  return s ? Number(s) : NaN;
-}
-function fmtCurrency0(n) {
-  const num = toNumber(n);
-  if (!isFinite(num)) return "";
-  return num.toLocaleString("en-US", {style:"currency",currency:"USD",maximumFractionDigits:0});
-}
-function fmtCurrency2(n) {
-  const num = toNumber(n);
-  if (!isFinite(num)) return "";
-  return num.toLocaleString("en-US", {style:"currency",currency:"USD",minimumFractionDigits:2,maximumFractionDigits:2});
-}
-function fmtNumber0(n) {
-  const num = toNumber(n);
-  if (!isFinite(num)) return "";
-  return num.toLocaleString("en-US", {maximumFractionDigits:0});
-}
-function fmtNumber2(n) {
-  const num = toNumber(n);
-  if (!isFinite(num)) return "";
-  return num.toLocaleString("en-US", {minimumFractionDigits:2,maximumFractionDigits:2});
-}
-
-// ----------------------------- 
-// UI setters 
-// ----------------------------- 
-function setPreparedFor(name) {
-  const safe = (name || "").trim();
-  document.getElementById("preparedFor").textContent = safe || DEFAULTS.preparedFor;
-  document.getElementById("preparedFor2").textContent = safe || DEFAULTS.preparedFor;
-  document.getElementById("preparedFor3").textContent = safe || DEFAULTS.preparedFor;
-  document.getElementById("preparedForFooter").textContent = safe || DEFAULTS.preparedFor;
-  document.getElementById("preparedForFooter2").textContent = safe || DEFAULTS.preparedFor;
-  document.getElementById("preparedForFooter3").textContent = safe || DEFAULTS.preparedFor;
-}
-
-function setBovType(type) {
-  const t = (type || DEFAULTS.bovType).trim();
-  document.getElementById("bovTypeLabel").textContent = t;
-  document.getElementById("bovTypeLabel2").textContent = t;
-}
-
-function buildCompsTable() {
-  const tbody = document.getElementById("compsBody");
-  tbody.innerHTML = "";
-  comps.forEach(c => {
-    const tr = document.createElement("tr");
-    const tdName = document.createElement("td"); tdName.innerHTML = `<strong>${c.name}</strong>`; tr.appendChild(tdName);
-    const tdDate = document.createElement("td"); tdDate.textContent = c.sale_date || ""; tr.appendChild(tdDate);
-    const tdPrice = document.createElement("td"); tdPrice.className = "td-num"; tdPrice.textContent = fmtCurrency0(c.sale_price); tr.appendChild(tdPrice);
-    const tdSf = document.createElement("td"); tdSf.className = "td-num"; tdSf.textContent = fmtNumber0(c.sf); tr.appendChild(tdSf);
-    const tdPsf = document.createElement("td"); tdPsf.className = "td-num"; tdPsf.textContent = fmtCurrency2(c.psf); tr.appendChild(tdPsf);
-    const tdNotes = document.createElement("td"); tdNotes.innerHTML = `<span class="pill">${c.type}</span><div style="margin-top:6px;">${c.notes}</div>`; tr.appendChild(tdNotes);
-    tbody.appendChild(tr);
-  });
-}
-
-function recalc() {
-  const buildingSf = toNumber(document.getElementById("buildingSf").textContent.replace(/,/g,"")) || DEFAULTS.buildingSf;
-  const indicatedPsf = toNumber(document.getElementById("indicatedPsf").value) || DEFAULTS.indicatedPsf;
-  const indicatedValue = buildingSf * indicatedPsf;
-  document.getElementById("indicatedValue").value = fmtCurrency0(indicatedValue);
-
-  const listInput = document.getElementById("recommendedListPrice");
-  const listVal = toNumber(listInput.value);
-  if (isFinite(listVal)) {
-    listInput.value = fmtCurrency0(listVal);
-    document.getElementById("recommendedListPriceDisplay").textContent = fmtCurrency0(listVal);
-  }
-
-  const low = DEFAULTS.recommendedRangeLow;
-  const high = DEFAULTS.recommendedRangeHigh;
-  document.getElementById("recommendedRangeDisplay").textContent = `Suggested range: ${fmtCurrency0(low)} \u2013 ${fmtCurrency0(high)}`;
-
-  document.getElementById("currentRentMonthly").textContent = fmtCurrency0(DEFAULTS.currentRentMonthly);
-  const annual = DEFAULTS.currentRentMonthly * 12;
-  document.getElementById("annualRent").textContent = fmtCurrency0(annual);
-  const rentPsf = annual / buildingSf;
-  document.getElementById("rentPsf").textContent = `$${fmtNumber2(rentPsf)}`;
-}
-
-// ----------------------------- 
-// Actions 
-// ----------------------------- 
-function editBovType() {
-  const type = prompt("BOV Type (Sale, Lease, Both):", document.getElementById("bovTypeLabel").textContent || DEFAULTS.bovType);
-  if (type !== null) setBovType(type);
-}
-function exportPDF() { window.print(); }
-function resetToDefaults() {
-  setPreparedFor(DEFAULTS.preparedFor);
-  setBovType(DEFAULTS.bovType);
-  document.getElementById("buildingSf").textContent = fmtNumber0(DEFAULTS.buildingSf);
-  document.getElementById("indicatedPsf").value = DEFAULTS.indicatedPsf;
-  document.getElementById("recommendedListPrice").value = fmtCurrency0(DEFAULTS.recommendedListPrice);
-  document.getElementById("recommendedListPriceDisplay").textContent = fmtCurrency0(DEFAULTS.recommendedListPrice);
-  recalc();
-}
-
-// ----------------------------- 
-// Init 
-// ----------------------------- 
-(function init() {
-  setPreparedFor(DEFAULTS.preparedFor);
-  setBovType(DEFAULTS.bovType);
-  buildCompsTable();
-  document.getElementById("recommendedListPrice").value = fmtCurrency0(DEFAULTS.recommendedListPrice);
-  document.getElementById("recommendedListPriceDisplay").textContent = fmtCurrency0(DEFAULTS.recommendedListPrice);
-
-  document.getElementById("indicatedPsf").addEventListener("input", recalc);
-  document.getElementById("recommendedListPrice").addEventListener("blur", recalc);
-  document.getElementById("recommendedListPrice").addEventListener("input", () => {
-    const v = toNumber(document.getElementById("recommendedListPrice").value);
-    if (isFinite(v)) document.getElementById("recommendedListPriceDisplay").textContent = fmtCurrency0(v);
-  });
-
-  recalc();
-})();
-</script>
 </body>
 </html>
